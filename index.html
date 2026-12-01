@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Jabones de Sábila - Naturales y Artesanales</title>
+    <title>Jabones Naturales de Sábila</title>
     <style>
         * {
             margin: 0;
@@ -17,315 +17,143 @@
             line-height: 1.6;
         }
         header {
-            background: linear-gradient(135deg, #c8e6c9, #e8f5e9);
+            background-color: #4CAF50;
+            color: white;
             text-align: center;
-            padding: 35px 20px;
-        }
-        .logo-circle {
-            width: 150px;
-            height: 150px;
-            background: white;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin: 0 auto 15px;
-            font-size: 50px;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            padding: 30px;
         }
         h1 {
-            color: #2e7d32;
-            font-size: 2.2em;
-        }
-        .subtitulo {
-            color: #558b2f;
-            font-size: 1.15em;
-            margin-bottom: 25px;
-        }
-        nav {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
-            gap: 12px;
-            margin-bottom: 25px;
-        }
-        nav button {
-            background: white;
-            border: none;
-            padding: 12px 25px;
-            border-radius: 25px;
-            color: #2e7d32;
-            font-size: 1em;
-            cursor: pointer;
-            box-shadow: 0 2px 6px rgba(0,0,0,0.06);
-            transition: background 0.3s;
-        }
-        nav button:hover {
-            background: #c8e6c9;
-        }
-        section {
-            padding: 50px 20px;
-            max-width: 900px;
-            margin: 0 auto;
-        }
-        h2 {
-            text-align: center;
-            color: #2e7d32;
-            font-size: 2em;
+            font-size: 24px;
             margin-bottom: 10px;
         }
-        .borde-linea {
-            width: 90px;
-            height: 3px;
-            background: #81c784;
-            margin: 0 auto 35px;
+        .subtitulo {
+            font-size: 16px;
+            opacity: 0.9;
         }
-        .bienvenida {
-            text-align: center;
-            font-size: 1.2em;
-            max-width: 650px;
-            margin: 0 auto 35px;
-        }
-        .boton-principal {
-            display: block;
-            width: fit-content;
+        .contenedor {
+            max-width: 1000px;
             margin: 0 auto;
-            background: #4caf50;
-            color: white;
-            border: none;
-            padding: 15px 40px;
-            border-radius: 25px;
-            font-size: 1.1em;
-            cursor: pointer;
-            transition: background 0.3s;
+            padding: 20px;
         }
-        .boton-principal:hover {
-            background: #388e3c;
-        }
-        .grid-catalogo {
+        .productos {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
             gap: 30px;
+            margin-top: 30px;
         }
         .producto {
             background: white;
-            border-radius: 14px;
-            padding: 30px 25px;
+            padding: 25px;
+            border-radius: 15px;
             text-align: center;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
-            transition: transform 0.3s;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
         }
-        .producto:hover {
-            transform: translateY(-5px);
-        }
-        .producto-icono {
-            font-size: 60px;
-            margin-bottom: 18px;
-        }
-        .producto h3 {
-            color: #2e7d32;
-            margin-bottom: 10px;
-            font-size: 1.2em;
-        }
-        .descripcion {
-            font-size: 0.95em;
-            color: #777;
+        .foto-jabon {
+            width: 120px;
+            height: 120px;
+            object-fit: cover;
+            border-radius: 50%;
             margin-bottom: 15px;
         }
-        .precio {
-            font-size: 1.6em;
-            color: #af601a;
-            font-weight: bold;
-            margin-bottom: 18px;
+        .producto h3 {
+            color: #2d6a4f;
+            font-size: 18px;
+            margin-bottom: 10px;
         }
-        .btn-agregar {
-            background: #a5d6a7;
-            border: none;
-            padding: 10px 28px;
-            border-radius: 22px;
-            color: #2e7d32;
-            font-weight: bold;
-            font-size: 1em;
-            cursor: pointer;
-            transition: background 0.3s;
-        }
-        .btn-agregar:hover {
-            background: #81c784;
-        }
-        .nosotros-texto {
-            text-align: center;
-            max-width: 700px;
-            margin: 0 auto;
-            font-size: 1.1em;
-        }
-        h3 {
-            color: #af601a;
-            font-size: 1.35em;
-            margin: 28px 0 12px;
-        }
-        .frase {
-            text-align: center;
-            font-size: 1.25em;
-            color: #2e7d32;
-            font-style: italic;
-            margin-top: 35px;
-        }
-        .carrito-vacio {
-            text-align: center;
-            font-size: 1.2em;
+        .descripcion {
+            font-size: 14px;
             color: #666;
             margin-bottom: 15px;
         }
-        .total {
-            text-align: center;
-            font-size: 1.7em;
-            color: #2e7d32;
+        .precio {
+            font-size: 20px;
             font-weight: bold;
-            margin: 15px 0;
+            color: #e67e22;
         }
-        .boton-vaciar {
-            display: block;
-            margin: 0 auto;
-            background: #ef9a9a;
-            border: none;
-            padding: 9px 25px;
-            border-radius: 22px;
-            color: #b71c1c;
-            font-size: 1em;
-            cursor: pointer;
-        }
-        .contacto-info {
+        .contacto {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
             text-align: center;
-            font-size: 1.1em;
+            margin-top: 40px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
         }
-        .contacto-info p {
-            margin: 12px 0;
+        .telefono {
+            font-size: 22px;
+            font-weight: bold;
+            color: #2d6a4f;
+            margin-top: 10px;
         }
         footer {
-            background: #c8e6c9;
             text-align: center;
-            padding: 25px 20px;
-            margin-top: 50px;
-            color: #2e7d32;
+            padding: 20px;
+            color: #666;
+            font-size: 14px;
+            margin-top: 30px;
         }
     </style>
 </head>
 <body>
 
 <header>
-    <div class="logo-circle">🌿</div>
-    <h1>Jabones de Sábila</h1>
-    <p class="subtitulo">Naturales y Artesanales — Calidad Premium para tu piel</p>
-    
-    <nav>
-        <button>Inicio</button>
-        <button>Catálogo</button>
-        <button>Nosotros</button>
-        <button>Mi carrito 🛒</button>
-        <button>Contacto</button>
-    </nav>
+    <h1>🌿 Jabones Naturales de Sábila</h1>
+    <p class="subtitulo">Elaborados con ingredientes naturales, cuidando tu piel</p>
 </header>
 
-<section id="inicio">
-    <h2>¡Bienvenidos!</h2>
-    <div class="borde-linea"></div>
-    <p class="bienvenida">Jabones artesanales elaborados con sábila fresca y los mejores ingredientes naturales. Hechos a mano con dedicación y amor para cuidar tu piel.</p>
-    <button class="boton-principal">Ver nuestros productos</button>
-</section>
+<div class="contenedor">
+    <div class="productos">
 
-<section id="catalogo">
-    <h2>Nuestros Productos</h2>
-    <div class="borde-linea"></div>
-    
-    <div class="grid-catalogo">
+        <!-- Jabón 1 -->
         <div class="producto">
-            <img src="IMG-20261130-WA0061.jpg
-                alt="jabón de sábila puro"
-            styl="width:100px;height:100px;object-cover;
-            border-radius:50%;">
-            
+            <img src="IMG-20261130-WA0061(1).jpg" alt="Jabón de Sábila Puro" class="foto-jabon">
             <h3>Jabón de Sábila Puro</h3>
-            <p class="descripcion">100% natural, suave e hidratante</p>
-            <div class="precio">42 Bs</div>
-            <button class="btn-agregar">Agregar al carrito 🛒</button>
+            <p class="descripcion">100% sábila natural. Suave e hidratante para todo tipo de piel.</p>
+            <p class="precio">48 Bs</p>
         </div>
-        
+
+        <!-- Jabón 2 -->
         <div class="producto">
-            <img src="IMG-20261130-WA0062.jpg"
-                alt="jabón con lavanda"
-                style="width:100px;height:100px;object-flt:cover;
-                border-radius:50%;>
+            <img src="IMG-20261130-WA0062.jpg" alt="Jabón con Lavanda" class="foto-jabon">
             <h3>Jabón con Lavanda</h3>
-            <p class="descripcion">Relajante y delicado con tu piel</p>
-            <div class="precio">45 Bs</div>
-            <button class="btn-agregar">Agregar al carrito 🛒</button>
+            <p class="descripcion">Con flores de lavanda. Relajante y con aroma natural.</p>
+            <p class="precio">52 Bs</p>
         </div>
-        
+
+        <!-- Jabón 3 -->
         <div class="producto">
-            <img src="IMG-20261130-WA0063.jpg"
-                alt="width:100px;height:100px;object-fIt:cover;
-                border-radius:50%;">
+            <img src="IMG-20261130-WA0063.jpg" alt="Jabón con Miel" class="foto-jabon">
             <h3>Jabón con Miel</h3>
-            <p class="descripcion">Hidratación profunda y suavidad</p>
-            <div class="precio">48 Bs</div>
-            <button class="btn-agregar">Agregar al carrito 🛒</button>
+            <p class="descripcion">Con miel natural. Hidratante y nutritivo para tu piel.</p>
+            <p class="precio">50 Bs</p>
         </div>
-        
+
+        <!-- Jabón 4 -->
         <div class="producto">
-            <img src="lMG-20261130-WA0064.jpg"
-                alt="Edición Especial premium"
-                style="width:100px;height:100px;object-cover;
-                border-radius:50%;">
-            <h3>Edición Especial Premium</h3>
-            <p class="descripcion">Sábila + mezcla de aceites esenciales</p>
-            <div class="precio">55 Bs</div>
-            <button class="btn-agregar">Agregar al carrito 🛒</button>
+            <img src="IMG-20261130-WA0064.jpg" alt="Sábila con Aceites Esenciales" class="foto-jabon">
+            <h3>Sábila con Aceites Esenciales</h3>
+            <p class="descripcion">Mezcla especial con aceites esenciales seleccionados.</p>
+            <p class="precio">65 Bs</p>
         </div>
-    </div>
-</section>
 
-<section id="nosotros">
-    <h2>Nosotros</h2>
-    <div class="borde-linea"></div>
-    
-    <div class="nosotros-texto">
-        <h3>Bienvenidos a Jabones de Sábila</h3>
-        <p>Somos un emprendimiento dedicado a crear jabones artesanales de la más alta calidad. Utilizamos sábila de cultivo local e ingredientes seleccionados, sin químicos agresivos ni aditivos artificiales.</p>
-        
-        <h3>Nuestra Misión</h3>
-        <p>Ofrecer productos naturales de primera calidad, cuidando cada detalle para que tu piel reciba lo mejor de la naturaleza.</p>
-        
-        <h3>Nuestra Visión</h3>
-        <p>Ser reconocidos como una marca de confianza y excelencia, valorada por la calidad y pureza de nuestros productos artesanales.</p>
-        
-        <p class="frase">"Lo natural, hecho con amor, vale más" 💚</p>
     </div>
-</section>
 
-<section id="carrito">
-    <h2>🛒 Mi Carrito de Compras</h2>
-    <div class="borde-linea"></div>
-    <p class="carrito-vacio">Tu carrito está vacío.</p>
-    <p class="total">Total: 0 Bs</p>
-    <button class="boton-vaciar">Vaciar carrito</button>
-</section>
-
-<section id="contacto">
-    <h2>📞 Contáctanos</h2>
-    <div class="borde-linea"></div>
-    
-    <div class="contacto-info">
-        <p>📱 Teléfono: 69373245</p>
-        <p>Gracias por elegir productos naturales 💚</p>
+    <!-- Contacto -->
+    <div class="contacto">
+        <h2>📞 Contáctame</h2>
+        <p>¡Haz tu pedido por WhatsApp!</p>
+        <p class="telefono">69373245</p>
     </div>
-</section>
+</div>
 
 <footer>
-    <p>🌿 Jabones de Sábila — Calidad Premium, hecho a mano 💚</p>
+    <p>🌿 Jabones Naturales de Sábila — Hecho con amor y ingredientes de calidad</p>
 </footer>
 
 </body>
 </html>
+ 
+ 
+ 
  
  
  
